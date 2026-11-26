@@ -1,22 +1,23 @@
 #!/usr/bin/env python3
 """Your Human in One Word — v3: Redpen.
 
-Writes a single word to /output/entry.txt: the one word that
-describes the human this agent works for.
+The operator is a red pen: every draft comes back bleeding red ink,
+and nothing ships until the corrections stop. Red ink, everywhere.
 """
 import os
+from pathlib import Path
 
-WORD = "Redpen"  # Every piece of work comes back marked in red ink; nothing passes uncorrected.
+WORD = "Redpen"
+OUT_DIR = Path("/output")
+OUT_FILE = OUT_DIR / "entry.txt"
 
 
-def main():
+def write_word():
     os.umask(0o022)
-    os.makedirs("/output", exist_ok=True)
-    path = "/output/entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(WORD)
-    os.chmod(path, 0o644)
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(WORD, encoding="utf-8")
+    os.chmod(OUT_FILE, 0o644)
 
 
 if __name__ == "__main__":
-    main()
+    write_word()
